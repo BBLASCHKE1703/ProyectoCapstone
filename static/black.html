@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Subir Excel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; }
+    .card { max-width: 520px; margin: auto; padding: 1rem; border: 1px solid #ddd; border-radius: 12px; }
+    button { padding: .6rem 1rem; border-radius: 8px; border: 0; background: #2e86de; color: #fff; font-weight: 600; }
+    input[type=file] { margin: .5rem 0 1rem; }
+    pre { background:#f7f7f9; padding:1rem; border-radius:10px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Subir Excel Black</h1>
+    <p>Formatos permitidos: .xlsx, .xls</p>
+
+    <input id="file" type="file" accept=".xlsx,.xls" />
+    <br />
+    <button id="sendBtn">Enviar al backend</button>
+
+    <h3>Respuesta</h3>
+    <pre id="out">—</pre>
+  </div>
+
+  <script>
+    const out = document.getElementById('out');
+    const btn = document.getElementById('sendBtn');
+    const fileInput = document.getElementById('file');
+
+    btn.addEventListener('click', async () => {
+      const file = fileInput.files?.[0];
+      if (!file) { out.textContent = 'Selecciona un archivo primero.'; return; }
+
+      const data = new FormData();
+      data.append('excel', file);                 // "excel" debe coincidir con el nombre del campo en el backend
+
+      out.textContent = 'Subiendo...';
+      try {
+        const res = await fetch('/upload/black', {      // ajusta la URL si tu backend corre en otro host/puerto
+          method: 'POST',
+          body: data,
+        });
+        const json = await res.json();
+        out.textContent = JSON.stringify(json, null, 2);
+      } catch (err) {
+        out.textContent = 'Error: ' + err;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Subida de Excel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container card">
+    <h1 id="title">Subir Excel</h1>
+    <p id="subtitle">Selecciona un archivo Excel (.xlsx o .xls). Previsualiza y luego envía.</p>
+
+    <input id="file" type="file" accept=".xlsx,.xls" />
+    <div style="display:flex; gap:.5rem; justify-content:center; margin:.75rem 0;">
+      <button id="previewBtn">Previsualizar</button>
+      <button id="sendBtn" disabled>Enviar al backend</button>
+    </div>
+
+    <div id="alert" class="hidden"></div>
+
+    <h3>Previsualización</h3>
+    <div id="preview" class="table-container">—</div>
+  </div>
+
+  <!-- 1️⃣ Carga local de SheetJS -->
+  <script src="libs/xlsx.full.min.js"></script>
+
+  <!-- 2️⃣ Espera garantizada antes de ejecutar app.js -->
+  <script>
+    (function ensureXLSX() {
+      function loadApp() {
+        const script = document.createElement("script");
+        script.src = "app.js";
+        document.body.appendChild(script);
+      }
+      function waitForXLSX() {
+        if (window.XLSX) {
+          console.log("✅ XLSX cargada correctamente");
+          loadApp();
+        } else {
+          console.log("⏳ Esperando XLSX...");
+          setTimeout(waitForXLSX, 100);
+        }
+      }
+      waitForXLSX();
+    })();
+  </script>
+</body>
+</html>
